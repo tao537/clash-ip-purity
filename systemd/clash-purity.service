@@ -1,0 +1,20 @@
+[Unit]
+PartOf=clash-purity.target
+Description=Clash IP Purity local web service
+Documentation=https://github.com/tao537/clash-ip-purity
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=@APP_DIR@
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=@PYTHON@ @APP_DIR@/server.py
+Restart=always
+RestartSec=2
+StandardOutput=append:@APP_DIR@/data/server.log
+StandardError=append:@APP_DIR@/data/server.log
+
+[Install]
+WantedBy=default.target

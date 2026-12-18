@@ -1,0 +1,7 @@
+[Unit]
+Description=Clash IP Purity (local web service + Clash Party badge bridge)
+Documentation=https://github.com/tao537/clash-ip-purity
+Wants=clash-purity.service clash-purity-bridge.service
+
+[Install]
+WantedBy=default.target

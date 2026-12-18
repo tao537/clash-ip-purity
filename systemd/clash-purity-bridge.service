@@ -1,0 +1,24 @@
+[Unit]
+Description=Clash IP Purity bridge (inject purity badges into Clash Party via CDP)
+Documentation=https://github.com/tao537/clash-ip-purity
+After=clash-purity.service
+Wants=clash-purity.service
+PartOf=clash-purity.target
+PartOf=clash-purity.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=@APP_DIR@
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=CLASH_DEBUG_PORT=9222
+Environment=PURITY_URL=http://127.0.0.1:8787
+ExecStart=@PYTHON@ @APP_DIR@/purity_bridge.py
+Restart=always
+RestartSec=3
+StandardOutput=append:@APP_DIR@/data/bridge.log
+StandardError=append:@APP_DIR@/data/bridge.log
+
+[Install]
+WantedBy=default.target
